@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Calculator</title>
+    <style>
+        body{
+            align-items: center;
+            background-color: #f0f0f0; /* 색은 나중에 변경 하기 */
+            font-family: sans-serif;
+        }
+        #main-title {text-align: center;}
+
+        .calculator {
+            width :700px;
+
+        }
+
+        .uploadAndText1 {
+            display :flex;
+            align-items: center;
+            margin-bottom:5px;
+            margin-right: 10px;
+            gap: 5px;
+        }
+
+
+
+        #upload {
+            padding : 5px 8px;
+            border-radius: 7px;
+
+        }
+
+        #output1 {
+            text-align: right;
+            padding: 5px 8px;
+            width: 650px;
+        }
+
+        #output2 {
+            padding: 5px;
+            width : 430px;
+        }
+
+        .keypad-group {
+            display: grid;
+            grid-template-columns: repeat(5,1fr) 3fr;
+            gap: 8px
+        }
+
+        /* 키배드만 */
+        .keypad {
+            grid-column: span 5;
+            display : grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+        }
+
+
+        .keypad button {
+            border-radius: 7px;
+            background-color: lightgray;
+            padding: 10px 0;
+
+        }
+
+        /* 버튼별 속성 */
+        #ac, #r, #back { background-color: pink;}
+        #open, #close, #plus, #minus, #multiply, #divide {
+            background-color:orange;
+        }
+        .uploadBtn {background-color: limegreen}
+
+        #ac {grid-column: span 2;}
+        #r {grid-column: span 1;}
+        #back {grid-column: span 2;}
+        #zero {grid-column: span 2;}
+        #equal {grid-column: span 2;}
+
+
+
+    </style>
+</head>
+
+<script src="webcalc.js"></script>
+<body>
+<div class="calculator">
+    <h2 id="main-title">Web Calculator</h2>
+
+    <div class="uploadAndText1">
+        <input type="file" id="imageFileInput" accept="image/jpeg, image/gif, image/png" style="display: none;">
+        <button id="upload" class="uploadBtn">Upload</button>
+        <input type="text" id="output1">
+    </div>
+
+    <div class="keypad-group">
+        <div class="keypad" id="keypad">
+            <button id="ac" class="acBtn">AC</button>
+            <button id="r" class="rBtn">R</button>
+            <button id="back" class="backBtn"><-</button>
+
+            <button id="seven" class="7btn">7</button>
+            <button id="eight" class="8btn">8</button>
+            <button id="nine" class="9btn">9</button>
+            <button id="open" class="openBtn">(</button>
+            <button id="close" class="closeBtn">)</button>
+
+            <button id="four" class="4btn">4</button>
+            <button id="five" class="5btn">5</button>
+            <button id="six" class="6btn">6</button>
+            <button id="plus" class="plusBtn">+</button>
+            <button id="minus" class="minusBtn">-</button>
+
+            <button id="three" class="3btn">3</button>
+            <button id="two" class="2btn">2</button>
+            <button id="one" class="1btn">1</button>
+            <button id="multiply" class="multiplyBtn">*</button>
+            <button id="divide" class="divideBtn">/</button>
+
+            <button id="zero" class="0btn">0</button>
+            <button id="dot" class="dotBtn">.</button>
+            <button id="equal" class="equalBtn">=</button>
+
+
+        </div>
+
+        <textarea id="output2"></textarea>
+    </div>
+
+
+</div>
+</body>
+</html>
